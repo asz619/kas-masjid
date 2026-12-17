@@ -10,7 +10,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:kas_masjid/main.dart';
 import 'package:kas_masjid/repo.dart';
 
-final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+late final IntegrationTestWidgetsFlutterBinding binding;
 final laporan = <String>[];
 var siapFoto = false;
 var nomor = 0;
@@ -23,6 +23,7 @@ Future<void> jeda(WidgetTester t, [int ms = 900]) async {
 }
 
 Future<void> foto(WidgetTester t, String nama) async {
+  FocusManager.instance.primaryFocus?.unfocus();
   if (!siapFoto) {
     await binding.convertFlutterSurfaceToImage();
     siapFoto = true;
@@ -158,6 +159,7 @@ Future<void> isiData() async {
 }
 
 void main() {
+  binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('screenshot Play Store', timeout: const Timeout(Duration(minutes: 20)), (t) async {
     // ignore: avoid_print
     print('LANGKAH mulai: siapkan data');
