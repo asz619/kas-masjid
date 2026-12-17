@@ -32,17 +32,17 @@ jobs:
           flutter create --platforms=android --org com.artszho --project-name kas_masjid .
           rm -rf test
           if [ -n "$KEYSTORE_BASE64" ]; then echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.p12"; fi
-          python3 tools/siapkan_android.py
+          bash tools/jalankan.sh python3 tools/siapkan_android.py
 
-      - run: flutter pub get
+      - run: bash tools/jalankan.sh flutter pub get
 
       # Pemeriksaan kode: gagal bila ada error, peringatan hanya ditampilkan.
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: bash tools/jalankan.sh flutter analyze --no-fatal-infos --no-fatal-warnings
 
       # Nomor build naik otomatis setiap kali workflow jalan (syarat upload ke Play Store).
-      - run: flutter build apk --release --build-number ${{ github.run_number }}
+      - run: bash tools/jalankan.sh flutter build apk --release --build-number ${{ github.run_number }}
 
-      - run: flutter build appbundle --release --build-number ${{ github.run_number }}
+      - run: bash tools/jalankan.sh flutter build appbundle --release --build-number ${{ github.run_number }}
 
       # Artifact disimpan 3 hari karena kuota penyimpanan GitHub terbatas. File .aab diunggah ke Play Console.
       - uses: actions/upload-artifact@v4
