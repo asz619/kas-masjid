@@ -235,6 +235,6 @@ void main() {
       await foto(t, 'mode-tv');
     });
 
-    binding.reportData = {'laporan': laporan};
+    binding.reportData = {...?binding.reportData, 'laporan': laporan};
   });
 }
