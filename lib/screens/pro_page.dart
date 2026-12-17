@@ -40,6 +40,31 @@ class _ProPageState extends State<ProPage> {
     Pro.i.muatPenawaran();
   }
 
+  Future<void> _masukkanKode() async {
+    final ctrl = TextEditingController();
+    final kode = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Kode akses'),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          decoration: const InputDecoration(hintText: 'KM-XXXX-XXXX-XXXX'),
+          onSubmitted: (v) => Navigator.pop(c, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Batal')),
+          FilledButton(onPressed: () => Navigator.pop(c, ctrl.text), child: const Text('Pakai')),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (kode == null || kode.trim().isEmpty || !mounted) return;
+    final ok = await Pro.i.pakaiKode(kode);
+    if (!ok && mounted) pesan(context, 'Kode tidak valid.');
+  }
+
   String _label(Paket p) => switch (p) {
         Paket.bulanan => 'Bulanan',
         Paket.tahunan => 'Tahunan',
@@ -75,9 +100,11 @@ class _ProPageState extends State<ProPage> {
                 child: ListTile(
                   leading: const Icon(Icons.verified, color: hijau, size: 36),
                   title: const Text('Pro aktif', style: TextStyle(fontWeight: FontWeight.bold)),
-                  subtitle: Text(pro.jenis == 'selamanya'
-                      ? 'Pembelian selamanya. Jazakallah khairan.'
-                      : 'Langganan dikelola di Google Play > Pembayaran & langganan.'),
+                  subtitle: Text(switch (pro.jenis) {
+                    'selamanya' => 'Pembelian selamanya. Jazakallah khairan.',
+                    'kode' => 'Diaktifkan dengan kode akses.',
+                    _ => 'Langganan dikelola di Google Play > Pembayaran & langganan.',
+                  }),
                 ),
               ),
             const SizedBox(height: 8),
@@ -126,6 +153,7 @@ class _ProPageState extends State<ProPage> {
                 child: Text(pro.penawaran[_pilih]?.ujiCoba == true ? 'Coba gratis 7 hari' : 'Lanjutkan'),
               ),
               TextButton(onPressed: pro.pulihkan, child: const Text('Pulihkan pembelian')),
+              TextButton(onPressed: _masukkanKode, child: const Text('Punya kode akses?')),
               const Text(
                 'Pembayaran lewat Google Play. Langganan diperpanjang otomatis dan bisa dibatalkan kapan saja '
                 'di Google Play. Pencatatan kas tetap gratis selamanya.',

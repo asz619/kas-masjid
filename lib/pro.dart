@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
@@ -49,6 +51,19 @@ class Pro extends ChangeNotifier {
     if (kDebugMode) await _set(v, 'debug');
   }
 
+  /// Kode akses untuk tim review Google Play. Hanya hash-nya yang disimpan di kode
+  /// sumber; kode aslinya diberikan lewat Play Console > Sign in details.
+  static const _hashKodeAkses = 'a9ded215fae6172f2db76f2b6cf4bd748d6fe18fd2aee1be51386960473e56b7';
+
+  Future<bool> pakaiKode(String kode) async {
+    final k = kode.trim().toUpperCase();
+    if (sha256.convert(utf8.encode('kasmasjid:$k')).toString() != _hashKodeAkses) return false;
+    await _set(true, 'kode');
+    info = 'Kode diterima. Kas Masjid Pro aktif.';
+    notifyListeners();
+    return true;
+  }
+
   Future<void> mulai() async {
     _aliran ??= _iap.purchaseStream.listen(_saatPembelian, onError: (_) {});
     unawaited(periksa());
@@ -71,7 +86,7 @@ class Pro extends ChangeNotifier {
       }
       if (milik != null) {
         await _set(true, milik.productID == idSelamanya ? 'selamanya' : 'langganan');
-      } else if (aktif && jenis != 'debug') {
+      } else if (aktif && jenis != 'debug' && jenis != 'kode') {
         await _set(false); // langganan berakhir atau dibatalkan
       }
     } catch (_) {}
