@@ -1,0 +1,16 @@
+# Dibuat ulang di GitHub Actions
+android/
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+*.iml
+.idea/
+.vscode/
+# Kunci tanda tangan: JANGAN di-commit
+*.jks
+*.keystore
+*.p12
+key.properties
+KEYSTORE_BASE64.txt

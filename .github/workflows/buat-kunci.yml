@@ -1,0 +1,39 @@
+name: Buat kunci upload (sekali saja)
+
+# Jalankan manual SATU KALI dari tab Actions setelah secret KEYSTORE_PASSWORD diisi.
+# Hasilnya: file upload-keystore.jks + teks base64-nya. Simpan file .jks di tempat
+# aman (Google Drive pribadi, flashdisk). Kalau hilang, update aplikasi di Play Store
+# harus lewat proses reset kunci ke Google.
+on: workflow_dispatch
+
+jobs:
+  kunci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Buat keystore
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ ${#KEYSTORE_PASSWORD} -lt 6 ]; then
+            echo "::error::Isi dulu secret KEYSTORE_PASSWORD (minimal 6 karakter)."
+            exit 1
+          fi
+          keytool -genkeypair -keystore upload-keystore.jks -storetype PKCS12 \
+            -keyalg RSA -keysize 2048 -validity 10000 -alias "${KEY_ALIAS:-upload}" \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+            -dname "CN=Kas Masjid, O=Kas Masjid, C=ID"
+          base64 -w0 upload-keystore.jks > KEYSTORE_BASE64.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kunci-upload-RAHASIA
+          path: |
+            upload-keystore.jks
+            KEYSTORE_BASE64.txt
+          retention-days: 1
