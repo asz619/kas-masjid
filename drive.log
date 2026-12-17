@@ -1,0 +1,186 @@
+Resolving dependencies...
+Downloading packages...
+  bidi 2.0.13 (3.0.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  dbus 0.7.15 (0.8.1 available)
+  file_picker 10.3.10 (13.6.3 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  package_info_plus 9.0.1 (10.2.2 available)
+  package_info_plus_platform_interface 3.2.1 (4.1.0 available)
+  qr 3.0.3 (4.0.1 available)
+  share_plus 10.1.4 (13.3.1 available)
+  share_plus_platform_interface 5.0.2 (7.2.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+  wakelock_plus 1.5.2 (1.8.2 available)
+  win32 5.15.0 (6.4.0 available)
+Got dependencies!
+14 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): file_picker, package_info_plus, share_plus, wakelock_plus
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Running Gradle task 'assembleDebug'...                             38.3s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...        1,326ms
+W/szho.kas_masjid( 4841): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+W/szho.kas_masjid( 4841): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+W/szho.kas_masjid( 4841): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+W/szho.kas_masjid( 4841): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+D/AccessibilityBridge( 4841): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer( 4841): Width is zero. 0,0
+D/CompatibilityChangeReporter( 4841): Compat change id reported: 237531167; UID 10192; state: DISABLED
+W/OpenGLRenderer( 4841): Unknown dataspace 0
+I/Choreographer( 4841): Skipped 232 frames!  The application may be doing too much work on its main thread.
+D/FlutterRenderer( 4841): Width is zero. 0,0
+W/OpenGLRenderer( 4841): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+I/Gralloc4( 4841): mapper 4.x is not supported
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:34579/1itS8b8dyTQ=/
+VMServiceFlutterDriver: Isolate found with number: 8260850118759787
+VMServiceFlutterDriver: Isolate 8260850118759787 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4841): 00:00 +0: screenshot Play Store
+VMServiceFlutterDriver: Connected to Flutter application.
+I/flutter ( 4841): LANGKAH mulai: siapkan data
+I/flutter ( 4841): LANGKAH selesai: siapkan data (48 transaksi)
+D/ProfileInstaller( 4841): Installing profile for com.artszho.kas_masjid
+I/szho.kas_masjid( 4841): Background concurrent copying GC freed 76629(3964KB) AllocSpace objects, 15(684KB) LOS objects, 49% free, 3412KB/6824KB, paused 34us,8us total 273.845ms
+D/CompatibilityChangeReporter( 4841): Compat change id reported: 194532703; UID 10192; state: ENABLED
+D/CompatibilityChangeReporter( 4841): Compat change id reported: 253665015; UID 10192; state: ENABLED
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+D/EGL_emulation( 4841): app_time_stats: avg=498.47ms min=42.33ms max=4392.72ms count=11
+D/EGL_emulation( 4841): app_time_stats: avg=115.38ms min=100.53ms max=130.20ms count=9
+I/flutter ( 4841): LANGKAH mulai: beranda
+D/CompatibilityChangeReporter( 4841): Compat change id reported: 236825255; UID 10192; state: ENABLED
+D/EGL_emulation( 4841): app_time_stats: avg=3160.89ms min=2318.04ms max=4003.73ms count=2
+D/EGL_emulation( 4841): app_time_stats: avg=117.93ms min=111.94ms max=141.85ms count=10
+D/EGL_emulation( 4841): app_time_stats: avg=1348.40ms min=1348.40ms max=1348.40ms count=1
+I/flutter ( 4841): LANGKAH selesai: beranda
+I/flutter ( 4841): LANGKAH mulai: catat
+D/EGL_emulation( 4841): app_time_stats: avg=1163.67ms min=1163.67ms max=1163.67ms count=1
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+I/ImeTracker( 4841): com.artszho.kas_masjid:eb370a77: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+I/ImeTracker( 4841): com.artszho.kas_masjid:eb370a77: onFailed at PHASE_CLIENT_VIEW_SERVED
+W/InputMethodManager( 4841): Ignoring showSoftInput() as view=io.flutter.embedding.android.FlutterView{60bc966 VFE...... .F....ID 0,0-1080,1857 #1} is not served.
+I/ImeTracker( 4841): com.artszho.kas_masjid:53d24ebc: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+I/ImeTracker( 4841): com.artszho.kas_masjid:53d24ebc: onFailed at PHASE_CLIENT_VIEW_SERVED
+W/InputMethodManager( 4841): Ignoring showSoftInput() as view=io.flutter.embedding.android.FlutterView{60bc966 VFE...... .F....ID 0,0-1080,1857 #1} is not served.
+I/ImeTracker( 4841): com.artszho.kas_masjid:8f336dfd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+I/ImeTracker( 4841): com.artszho.kas_masjid:8f336dfd: onFailed at PHASE_CLIENT_VIEW_SERVED
+D/EGL_emulation( 4841): app_time_stats: avg=1619.84ms min=1619.84ms max=1619.84ms count=1
+D/EGL_emulation( 4841): app_time_stats: avg=184.58ms min=73.76ms max=348.93ms count=6
+D/EGL_emulation( 4841): app_time_stats: avg=1111.15ms min=1111.15ms max=1111.15ms count=1
+D/EGL_emulation( 4841): app_time_stats: avg=173.76ms min=77.45ms max=468.41ms count=6
+I/flutter ( 4841): LANGKAH selesai: catat
+I/flutter ( 4841): LANGKAH mulai: kotak jumat
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 4841): app_time_stats: avg=200.55ms min=62.42ms max=850.46ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=97.92ms min=27.80ms max=130.58ms count=11
+D/EGL_emulation( 4841): app_time_stats: avg=3672.03ms min=3672.03ms max=3672.03ms count=1
+D/EGL_emulation( 4841): app_time_stats: avg=158.75ms min=76.14ms max=438.38ms count=7
+I/flutter ( 4841): LANGKAH selesai: kotak jumat
+I/flutter ( 4841): LANGKAH mulai: transaksi
+D/EGL_emulation( 4841): app_time_stats: avg=111.71ms min=29.82ms max=213.68ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=119.12ms min=103.31ms max=152.00ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=3654.06ms min=3654.06ms max=3654.06ms count=1
+I/flutter ( 4841): LANGKAH selesai: transaksi
+I/flutter ( 4841): LANGKAH mulai: laporan
+D/EGL_emulation( 4841): app_time_stats: avg=253.62ms min=108.18ms max=1050.72ms count=7
+D/EGL_emulation( 4841): app_time_stats: avg=92.67ms min=23.25ms max=135.89ms count=11
+D/EGL_emulation( 4841): app_time_stats: avg=2803.86ms min=2803.86ms max=2803.86ms count=1
+I/szho.kas_masjid( 4841): NativeAlloc concurrent copying GC freed 6593(384KB) AllocSpace objects, 22(2196KB) LOS objects, 49% free, 3218KB/6436KB, paused 15us,8us total 170.994ms
+I/flutter ( 4841): LANGKAH selesai: laporan
+I/flutter ( 4841): LANGKAH mulai: lainnya
+D/EGL_emulation( 4841): app_time_stats: avg=164.05ms min=110.26ms max=446.90ms count=7
+D/EGL_emulation( 4841): app_time_stats: avg=91.92ms min=19.11ms max=127.68ms count=11
+D/EGL_emulation( 4841): app_time_stats: avg=115.35ms min=109.07ms max=119.01ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=2678.01ms min=2678.01ms max=2678.01ms count=1
+I/flutter ( 4841): LANGKAH selesai: lainnya
+I/flutter ( 4841): LANGKAH mulai: zakat
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 4841): app_time_stats: avg=260.87ms min=55.64ms max=686.81ms count=4
+D/EGL_emulation( 4841): app_time_stats: avg=107.76ms min=43.83ms max=124.46ms count=10
+D/EGL_emulation( 4841): app_time_stats: avg=2647.31ms min=2647.31ms max=2647.31ms count=1
+I/szho.kas_masjid( 4841): NativeAlloc concurrent copying GC freed 2748(209KB) AllocSpace objects, 15(1640KB) LOS objects, 49% free, 3153KB/6307KB, paused 14us,16us total 109.242ms
+D/EGL_emulation( 4841): app_time_stats: avg=150.38ms min=107.44ms max=361.21ms count=7
+D/EGL_emulation( 4841): app_time_stats: avg=126.86ms min=70.43ms max=189.47ms count=8
+D/EGL_emulation( 4841): app_time_stats: avg=115.72ms min=106.65ms max=120.58ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=2544.38ms min=2544.38ms max=2544.38ms count=1
+D/EGL_emulation( 4841): app_time_stats: avg=186.73ms min=26.93ms max=379.47ms count=6
+I/flutter ( 4841): LANGKAH selesai: zakat
+I/flutter ( 4841): LANGKAH mulai: qurban
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 4841): app_time_stats: avg=116.11ms min=25.18ms max=255.27ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=117.31ms min=110.03ms max=120.27ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=3470.66ms min=3470.66ms max=3470.66ms count=1
+I/szho.kas_masjid( 4841): Background young concurrent copying GC freed 4485(262KB) AllocSpace objects, 21(2280KB) LOS objects, 40% free, 3723KB/6307KB, paused 981us,11us total 222.729ms
+D/EGL_emulation( 4841): app_time_stats: avg=155.83ms min=23.22ms max=427.17ms count=7
+I/flutter ( 4841): LANGKAH selesai: qurban
+I/flutter ( 4841): LANGKAH mulai: pro
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+D/EGL_emulation( 4841): app_time_stats: avg=125.07ms min=47.85ms max=242.78ms count=8
+D/EGL_emulation( 4841): app_time_stats: avg=111.84ms min=20.34ms max=173.44ms count=9
+D/EGL_emulation( 4841): app_time_stats: avg=3531.17ms min=3531.17ms max=3531.17ms count=1
+D/EGL_emulation( 4841): app_time_stats: avg=159.12ms min=114.16ms max=459.93ms count=8
+I/flutter ( 4841): LANGKAH selesai: pro
+I/flutter ( 4841): LANGKAH mulai: mode tv
+D/EGL_emulation( 4841): app_time_stats: avg=116.77ms min=30.12ms max=356.74ms count=11
+W/WindowOnBackDispatcher( 4841): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher( 4841): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+I/Choreographer( 4841): Skipped 38 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+E/BufferQueueProducer( 4841): [ImageReader-1080x1857f1m3-4841-0](id:12e900000002,api:1,p:4841,c:4841) cancelBuffer: BufferQueue has been abandoned
+I/OpenGLRenderer( 4841): Davey! duration=1115ms; Flags=0, FrameTimelineVsyncId=13031, IntendedVsync=136337775743, Vsync=136971109051, InputEventId=0, HandleInputStart=136986204969, AnimationStart=136986208966, PerformTraversalsStart=136986211087, DrawStart=137423429007, FrameDeadline=136354442409, FrameInterval=136975739810, FrameStartTime=16666666, SyncQueued=137423776653, SyncStart=137424678920, IssueDrawCommandsStart=137424811507, SwapBuffers=137429871700, FrameCompleted=137454616800, DequeueBufferDuration=955338, QueueBufferDuration=193752, GpuCompleted=137454616800, SwapBuffersCompleted=137450742890, DisplayPresentTime=0, CommandSubmissionCompleted=137429871700, 
+I/Choreographer( 4841): Skipped 93 frames!  The application may be doing too much work on its main thread.
+I/OpenGLRenderer( 4841): Davey! duration=1994ms; Flags=0, FrameTimelineVsyncId=13118, IntendedVsync=137021109049, Vsync=138571108987, InputEventId=0, HandleInputStart=138578300101, AnimationStart=138578303987, PerformTraversalsStart=138821614310, DrawStart=138823891099, FrameDeadline=137487775697, FrameInterval=138574978896, FrameStartTime=16666666, SyncQueued=138824100687, SyncStart=138824112139, IssueDrawCommandsStart=138824151415, SwapBuffers=138878304939, FrameCompleted=139015326350, DequeueBufferDuration=5948411, QueueBufferDuration=15512679, GpuCompleted=139009011999, SwapBuffersCompleted=139015326350, DisplayPresentTime=0, CommandSubmissionCompleted=138878304939, 
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+I/Choreographer( 4841): Skipped 44 frames!  The application may be doing too much work on its main thread.
+W/szho.kas_masjid( 4841): Verification of com.google.android.datatransport.cct.internal.NetworkConnectionInfo com.google.android.datatransport.cct.internal.AutoValue_NetworkConnectionInfo$Builder.build() took 153.445ms (71.69 bytecodes/s) (2000B approximate peak alloc)
+I/TRuntime.CctTransportBackend( 4841): Making request to: https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3
+D/EGL_emulation( 4841): app_time_stats: avg=655.97ms min=428.00ms max=846.12ms count=3
+D/TrafficStats( 4841): tagSocket(159) with statsTag=0xffffffff, statsUid=-1
+D/EGL_emulation( 4841): app_time_stats: avg=148.59ms min=99.39ms max=210.06ms count=7
+I/TRuntime.CctTransportBackend( 4841): Status Code: 200
+D/EGL_emulation( 4841): app_time_stats: avg=2178.77ms min=1558.33ms max=2799.22ms count=2
+I/flutter ( 4841): LANGKAH selesai: mode tv
+I/flutter ( 4841): 00:44 +1: (tearDownAll)
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+I/Choreographer( 4841): Skipped 43 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+I/OpenGLRenderer( 4841): Davey! duration=797ms; Flags=0, FrameTimelineVsyncId=14686, IntendedVsync=142604442159, Vsync=143321108797, InputEventId=0, HandleInputStart=143333095370, AnimationStart=143333099321, PerformTraversalsStart=143335376350, DrawStart=143367330033, FrameDeadline=142671108823, FrameInterval=143327895695, FrameStartTime=16666666, SyncQueued=143367728722, SyncStart=143370300568, IssueDrawCommandsStart=143370408227, SwapBuffers=143373473866, FrameCompleted=143404887357, DequeueBufferDuration=4621318, QueueBufferDuration=11243453, GpuCompleted=143400223868, SwapBuffersCompleted=143404887357, DisplayPresentTime=0, CommandSubmissionCompleted=143373473866, 
+I/flutter ( 4841): 00:45 +2: All tests passed!
+D/FlutterJNI( 4841): Sending viewport metrics to the engine.
+All tests passed.
+
+===== LAPORAN =====
+OK  beranda
+OK  catat-uang-masuk
+OK  kotak-jumat
+OK  transaksi
+OK  laporan-bulanan
+OK  lainnya
+OK  zakat-penerimaan
+OK  zakat-penyaluran
+OK  qurban
+OK  pro
+OK  mode-tv
+===================

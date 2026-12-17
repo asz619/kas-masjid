@@ -1,0 +1,11 @@
+OK  beranda
+OK  catat-uang-masuk
+OK  kotak-jumat
+OK  transaksi
+OK  laporan-bulanan
+OK  lainnya
+OK  zakat-penerimaan
+OK  zakat-penyaluran
+OK  qurban
+OK  pro
+OK  mode-tv

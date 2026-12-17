@@ -1,0 +1,28 @@
+--------- beginning of main
+12-17 11:08:34.413  4841  4954 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-17 11:08:34.589  4841  4962 I flutter : The Dart VM service is listening on http://127.0.0.1:42525/vEnq3RFPmwM=/
+12-17 11:08:39.913  4841  4841 I flutter : 00:00 +0: screenshot Play Store
+12-17 11:08:40.229  4841  4841 I flutter : LANGKAH mulai: siapkan data
+12-17 11:08:42.383  4841  4841 I flutter : LANGKAH selesai: siapkan data (48 transaksi)
+12-17 11:08:46.972  4841  4841 I flutter : LANGKAH mulai: beranda
+12-17 11:08:48.659  4841  4841 I flutter : LANGKAH selesai: beranda
+12-17 11:08:48.660  4841  4841 I flutter : LANGKAH mulai: catat
+12-17 11:08:52.474  4841  4841 I flutter : LANGKAH selesai: catat
+12-17 11:08:52.474  4841  4841 I flutter : LANGKAH mulai: kotak jumat
+12-17 11:08:56.087  4841  4841 I flutter : LANGKAH selesai: kotak jumat
+12-17 11:08:56.087  4841  4841 I flutter : LANGKAH mulai: transaksi
+12-17 11:08:58.908  4841  4841 I flutter : LANGKAH selesai: transaksi
+12-17 11:08:58.909  4841  4841 I flutter : LANGKAH mulai: laporan
+12-17 11:09:01.619  4841  4841 I flutter : LANGKAH selesai: laporan
+12-17 11:09:01.620  4841  4841 I flutter : LANGKAH mulai: lainnya
+12-17 11:09:04.248  4841  4841 I flutter : LANGKAH selesai: lainnya
+12-17 11:09:04.249  4841  4841 I flutter : LANGKAH mulai: zakat
+12-17 11:09:10.337  4841  4841 I flutter : LANGKAH selesai: zakat
+12-17 11:09:10.337  4841  4841 I flutter : LANGKAH mulai: qurban
+12-17 11:09:13.870  4841  4841 I flutter : LANGKAH selesai: qurban
+12-17 11:09:13.870  4841  4841 I flutter : LANGKAH mulai: pro
+12-17 11:09:17.505  4841  4841 I flutter : LANGKAH selesai: pro
+12-17 11:09:17.506  4841  4841 I flutter : LANGKAH mulai: mode tv
+12-17 11:09:23.623  4841  4841 I flutter : LANGKAH selesai: mode tv
+12-17 11:09:24.100  4841  4841 I flutter : 00:44 +1: (tearDownAll)
+12-17 11:09:24.944  4841  4841 I flutter : 00:45 +2: All tests passed!
