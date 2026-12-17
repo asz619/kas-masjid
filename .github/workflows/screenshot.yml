@@ -48,6 +48,7 @@ jobs:
         run: flutter build apk --debug --target=integration_test/screenshot_test.dart
 
       - name: Potret layar di emulator
+        timeout-minutes: 30
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -60,7 +61,11 @@ jobs:
           script: |
             adb shell wm size 1080x1920
             adb shell wm density 420
-            flutter drive --driver=test_driver/integration_test.dart --target=integration_test/screenshot_test.dart -d emulator-5554
+            mkdir -p screenshot
+            adb logcat -c
+            timeout 1400 flutter drive --driver=test_driver/integration_test.dart --target=integration_test/screenshot_test.dart -d emulator-5554 2>&1 | tee screenshot/drive.log || true
+            adb logcat -d -s flutter > screenshot/logcat-flutter.txt || true
+            adb exec-out screencap -p > screenshot/layar-terakhir.png || true
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -8,7 +8,6 @@ import 'package:integration_test/integration_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:kas_masjid/main.dart';
-import 'package:kas_masjid/pro.dart';
 import 'package:kas_masjid/repo.dart';
 
 final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -50,11 +49,15 @@ Future<void> ketuk(WidgetTester t, Finder f) async {
 
 /// Satu langkah gagal tidak menghentikan langkah lain.
 Future<void> langkah(String nama, Future<void> Function() f) async {
+  // ignore: avoid_print
+  print('LANGKAH mulai: $nama');
   try {
-    await f();
+    await f().timeout(const Duration(minutes: 2));
   } catch (e) {
     laporan.add('GAGAL  $nama: $e');
   }
+  // ignore: avoid_print
+  print('LANGKAH selesai: $nama');
 }
 
 DateTime hari(int mundur) {
@@ -155,11 +158,14 @@ Future<void> isiData() async {
 }
 
 void main() {
-  testWidgets('screenshot Play Store', (t) async {
+  testWidgets('screenshot Play Store', timeout: const Timeout(Duration(minutes: 20)), (t) async {
+    // ignore: avoid_print
+    print('LANGKAH mulai: siapkan data');
     await initializeDateFormatting('id_ID');
     await Repo.i.buka();
     await isiData();
-    await Pro.i.mulai();
+    // ignore: avoid_print
+    print('LANGKAH selesai: siapkan data (${Repo.i.trx.length} transaksi)');
     await t.pumpWidget(const KasMasjidApp());
     await jeda(t, 2500);
 
