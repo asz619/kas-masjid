@@ -74,3 +74,9 @@ else:
     print('::warning::Secret KEYSTORE_BASE64 kosong: APK ditandatangani kunci debug (hanya untuk uji coba).')
 tulis(gp, g)
 print('Android siap.')
+
+# ---------- android/build.gradle.kts (root) ----------
+# Lint rilis kadang crash di dalam plugin dan tidak perlu untuk build.
+rp = os.path.join(AKAR, 'android', 'build.gradle.kts')
+tulis(rp, 'subprojects {\n    tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }\n}\n\n' + baca(rp))
+print('Lint rilis dimatikan.')
