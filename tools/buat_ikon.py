@@ -58,8 +58,13 @@ def ikon_penuh(n):
 
 
 def main():
+    # ikon Play Store: persegi penuh tanpa sudut bulat (Play membulatkan sendiri)
+    b = 512 * SS
+    play = gradasi(b, b).convert('RGBA')
+    masjid(ImageDraw.Draw(play), b / 2, b * 0.5, b * 0.62)
+    simpan(play.convert('RGB'), os.path.join(AKAR, 'ikon-512.png'), (512, 512))
+
     besar = ikon_penuh(512)
-    simpan(besar, os.path.join(AKAR, 'ikon-512.png'), (512, 512))
     for folder, n in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
         simpan(besar, os.path.join(RES, f'mipmap-{folder}', 'ic_launcher.png'), (n, n))
 
