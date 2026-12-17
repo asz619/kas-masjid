@@ -1,10 +1,14 @@
 name: Screenshot emulator
 
-# Jalankan manual: Actions > Screenshot emulator > Run workflow.
+# Jalan otomatis saat test screenshot berubah, atau manual: Actions > Screenshot emulator > Run workflow.
 # Mengisi data contoh satu masjid di emulator (layar 1080x1920 / 9:16),
 # lalu memotret layar utama. Hasil: artifact "screenshot-playstore".
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'integration_test/**'
+      - '.github/workflows/screenshot.yml'
 
 jobs:
   foto:
