@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -53,7 +54,9 @@ class _TvPageState extends State<TvPage> {
       body: GestureDetector(
         onDoubleTap: () => Navigator.pop(context),
         child: LayoutBuilder(builder: (context, ukuran) {
-          final s = ukuran.maxHeight / 540; // skala huruf mengikuti tinggi layar
+          // Rancangan dasar 960x540 (16:9). Skala diambil dari sisi yang paling sempit
+          // agar tetap muat di HP tegak maupun TV.
+          final s = math.min(ukuran.maxHeight / 540, ukuran.maxWidth / 960);
           TextStyle gaya(double n, {FontWeight? w, Color c = Colors.white}) =>
               TextStyle(fontSize: n * s, fontWeight: w, color: c);
           return Column(children: [
@@ -98,7 +101,12 @@ class _TvPageState extends State<TvPage> {
                           padding: EdgeInsets.symmetric(vertical: 4 * s),
                           child: Row(children: [
                             Expanded(child: Text(x.nama, style: gaya(18), overflow: TextOverflow.ellipsis)),
-                            Text(rp(r.saldoPos(x.id)), style: gaya(18, w: FontWeight.bold)),
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(rp(r.saldoPos(x.id)), style: gaya(18, w: FontWeight.bold)),
+                              ),
+                            ),
                           ]),
                         ),
                       const Spacer(),
@@ -112,7 +120,12 @@ class _TvPageState extends State<TvPage> {
                           Icon(Icons.inventory_2, color: emas, size: 26 * s),
                           SizedBox(width: 10 * s),
                           Expanded(child: Text('Infaq Jumat, ${tgl(jumat)}', style: gaya(15))),
-                          Text(rp(infaqJumat), style: gaya(20, w: FontWeight.bold, c: emas)),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(rp(infaqJumat), style: gaya(20, w: FontWeight.bold, c: emas)),
+                            ),
+                          ),
                         ]),
                       ),
                     ]),
@@ -134,10 +147,15 @@ class _TvPageState extends State<TvPage> {
                           child: Row(children: [
                             SizedBox(width: 70 * s, child: Text(tglPendek(t.tanggal), style: gaya(14, c: Colors.white70))),
                             Expanded(child: Text(t.ket, style: gaya(15), overflow: TextOverflow.ellipsis)),
-                            Text('${t.masuk ? '+' : '-'}${rp(t.nominal)}',
-                                style: gaya(15,
-                                    w: FontWeight.bold,
-                                    c: t.masuk ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5))),
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text('${t.masuk ? '+' : '-'}${rp(t.nominal)}',
+                                    style: gaya(15,
+                                        w: FontWeight.bold,
+                                        c: t.masuk ? const Color(0xFF86EFAC) : const Color(0xFFFCA5A5))),
+                              ),
+                            ),
                           ]),
                         ),
                     ]),

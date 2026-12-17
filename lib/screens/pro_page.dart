@@ -37,7 +37,8 @@ class _ProPageState extends State<ProPage> {
     super.initState();
     Pro.i.info = null;
     Pro.i.galat = null;
-    Pro.i.muatPenawaran();
+    // muatPenawaran memberi tahu pendengar: jangan dipanggil di tengah build.
+    WidgetsBinding.instance.addPostFrameCallback((_) => Pro.i.muatPenawaran());
   }
 
   Future<void> _masukkanKode() async {

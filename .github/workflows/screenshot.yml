@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - 'integration_test/**'
+      - 'lib/**'
       - '.github/workflows/screenshot.yml'
 
 permissions:
